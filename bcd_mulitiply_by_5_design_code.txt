@@ -1,0 +1,14 @@
+module bcd_multiplication_by5(a,b,c,d,r);
+  input a,b,c,d;
+  output [7:0] r;  // 2 BCD digits: [7:4]=tens, [3:0]=units
+
+  wire [3:0] bcd;
+  wire [6:0] product;
+
+  assign bcd = {a,b,c,d};
+  assign product = bcd * 5;
+
+  assign r[7:4] = product / 10;  // tens
+  assign r[3:0] = product % 10;  // units
+
+endmodule
